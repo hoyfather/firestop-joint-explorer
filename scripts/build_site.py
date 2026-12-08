@@ -69,6 +69,7 @@ def main():
     (DIST / 'index.html').write_text(out, encoding='utf8')
     shutil.copytree(ROOT / 'docs', DIST / 'docs')
     shutil.copytree(ROOT / 'rows', DIST / 'rows')
+    shutil.copytree(ROOT / 'fonts', DIST / 'fonts')
     (DIST / 'assets').mkdir()
     for f in ('viewer.js', 'pdfjs-LICENSE.txt'):
         shutil.copy2(ROOT / 'assets' / f, DIST / 'assets' / f)

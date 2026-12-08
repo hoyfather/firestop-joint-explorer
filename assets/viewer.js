@@ -19,7 +19,7 @@ let fitMode = 'width';    // 'width' | 'page'
 .pdf-canvas>canvas{display:none}
 .pdf-pg{position:relative;flex:0 0 auto;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.2);--scale-round-x:1px;--scale-round-y:1px}
 .pdf-canvas .pdf-pg>canvas{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;box-shadow:none}
-.pdf-controls button[aria-pressed="true"]{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.6)}
+.pdf-controls button[aria-pressed="true"]{background:var(--pdf-on-bg,rgba(255,255,255,.2));border-color:var(--pdf-on-line,rgba(255,255,255,.6));color:var(--pdf-on-ink,inherit)}
 .pdf-controls .pdf-group{display:inline-flex;gap:4px}
 .pdf-controls button.pdf-icon{display:inline-flex;align-items:center;justify-content:center;padding:5px 8px;min-width:36px}
 .pdf-hand .pdf-pg,.pdf-hand .textLayer :is(span,br){cursor:grab}
@@ -27,8 +27,8 @@ let fitMode = 'width';    // 'width' | 'page'
 .pdf-hand .textLayer{pointer-events:none}
 .pdf-hand{user-select:none;-webkit-user-select:none}
 .pdf-select .pdf-pg{cursor:crosshair}
-.pdf-marquee{position:absolute;z-index:3;border:1.5px dashed #1b5d88;background:rgba(27,93,136,.12);pointer-events:none}
-.pdf-snap{position:absolute;z-index:4;display:flex;gap:4px;padding:4px;background:#13253a;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.pdf-marquee{position:absolute;z-index:3;border:1.5px dashed #0b62d6;background:rgba(11,98,214,.1);pointer-events:none}
+.pdf-snap{position:absolute;z-index:4;display:flex;gap:4px;padding:4px;background:#16181d;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.3)}
 .pdf-snap button{font:12px/1.2 inherit;color:#e8eef5;background:transparent;border:1px solid rgba(255,255,255,.3);border-radius:4px;padding:5px 8px;cursor:pointer;white-space:nowrap}
 .pdf-snap button:hover{border-color:#fff}
 /* PDF.js 5 텍스트 레이어 */
