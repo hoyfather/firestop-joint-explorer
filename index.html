@@ -46,8 +46,11 @@ a:hover{text-decoration:underline}
 .nav button.on svg,.nav button.on .n{color:var(--accent-ink)}
 .side-foot{margin-top:auto;border-top:1px solid var(--line);padding:14px 8px 0;display:grid;gap:6px}
 .side-foot .k{font-size:11px;color:var(--muted);letter-spacing:.06em}
-.alert{font-size:12px;color:var(--muted);line-height:1.55}
-.alert b{display:block;font-size:13.5px;color:var(--ink);font-weight:700}
+.side-foot .alert{display:none}  /* 자동 갱신 스크립트용 원문. 화면에는 아래 #sidefoot 으로 표시 */
+.sf{display:grid;gap:2px;word-break:keep-all}
+.sf .d{font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap}
+.sf .n{font-size:12.5px;color:var(--ink2);white-space:nowrap}
+.sf .h{font-size:12px;color:var(--muted);line-height:1.5;margin-top:4px}
 
 /* 상단 바 */
 .main{min-width:0;display:flex;flex-direction:column}
@@ -97,7 +100,7 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.2
 
 .layout{display:grid;grid-template-columns:minmax(330px,38%) minmax(0,1fr);gap:14px;align-items:start}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);min-width:0}
-.listpane{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);display:flex;flex-direction:column;max-height:calc(100vh - 176px)}
+.listpane{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);display:flex;flex-direction:column;max-height:calc(100vh - 100px)}
 .listhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}
 .listhead .t{font-size:15px;font-weight:700}
 .listhead .t span{color:var(--muted);font-weight:500;font-size:13px;margin-left:4px}
@@ -127,7 +130,7 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.2
 .item.is-new:not(.active){background:#fffafa}
 
 /* 상세 */
-.detail{padding:20px 22px 24px;display:grid;gap:16px}
+.detail{padding:20px 22px 24px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .crumb{font-size:12.5px;color:var(--muted)}
 .crumb b{color:var(--ink);font-weight:700}
 .dhead{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
@@ -181,16 +184,16 @@ summary{cursor:pointer;color:var(--accent);font-size:13.5px}
 
 footer .fine{line-height:1.7}
 
-/* 하단 선택 항목 바 */
-.actionbar{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:15;margin:0 max(28px,env(safe-area-inset-right,0px)) 12px max(28px,env(safe-area-inset-left,0px));background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(16,24,40,.12);display:flex;align-items:center;gap:14px;padding:10px 12px}
-.actionbar .tile{flex:0 0 auto;width:48px;height:48px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
-.actionbar .info{min-width:0;flex:1}
-.actionbar .t{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.actionbar .m{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.actionbar .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.actionbar .btn{padding:9px 14px}
+/* 선택 항목 바: 상세 카드 맨 위, 스크롤하면 상단 바 아래에 고정 */
+.dbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:6;margin:-20px -22px 0;padding:12px 22px;background:var(--surface);border-bottom:1px solid var(--line);border-radius:var(--r) var(--r) 0 0;display:flex;align-items:center;gap:12px}
+.dbar .tile{flex:0 0 auto;width:40px;height:40px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.dbar .info{min-width:0;flex:1}
+.dbar .t{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbar .m{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbar .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.dbar .btn{padding:8px 13px}
 
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--black);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(76px + env(safe-area-inset-top,0px));z-index:40;background:var(--black);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
 .copybox{width:100%;height:120px;font-family:var(--mono);font-size:12px}
 
 @media (max-width:1180px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -204,6 +207,7 @@ footer .fine{line-height:1.7}
   .nav button{width:auto;white-space:nowrap;padding:7px 11px;font-size:13.5px}
   .side-foot{display:none}
   .topbar{position:static}
+  .dbar{top:env(safe-area-inset-top,0px)}
   .listpane{position:static;max-height:none}
 }
 @media (max-width:860px){
@@ -224,10 +228,10 @@ footer .fine{line-height:1.7}
   .dday{text-align:left}
   .rows{grid-template-columns:minmax(0,1fr)}
   .rows dt{border-bottom:0;padding-bottom:0}
-  .actionbar{margin:0 max(10px,env(safe-area-inset-right,0px)) 10px max(10px,env(safe-area-inset-left,0px));flex-wrap:wrap;gap:8px}
-  .actionbar .tile{display:none}
-  .actionbar .acts{width:100%;justify-content:stretch}
-  .actionbar .acts .btn{flex:1;justify-content:center}
+  .dbar{margin:-16px -16px 0;padding:10px 16px;flex-wrap:wrap;gap:8px}
+  .dbar .tile{display:none}
+  .dbar .acts{width:100%;justify-content:stretch}
+  .dbar .acts .btn{flex:1;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style></head><body>
@@ -238,6 +242,7 @@ footer .fine{line-height:1.7}
     <div class="side-foot">
       <div class="k">자료 기준</div>
       <div class="alert"><b>2026-10-31 인정현황 기준 · 59건</b> · 원문 공고와 세부 인정내용을 확인하세요.</div>
+      <div class="sf" id="sidefoot"></div>
     </div>
   </aside>
   <div class="main">
@@ -280,7 +285,6 @@ footer .fine{line-height:1.7}
       </div>
       <footer><p class="fine" id="footnote">인정현황 원본: 한국건설기술연구원(KICT) 건축자재등[내화채움구조] 전체 인정현황(기준일은 좌측 하단 표시). 커튼월 분류(외벽 형태·프레임·단열재)는 연결된 세부 인정 PDF 1쪽을 근거로 수작업·자동 분류한 값이며, 샌드위치패널은 패널 심재로 표시합니다. 목록 문자와 PDF 추출 문자는 원문에서 자동 추출되어 띄어쓰기·줄바꿈·문자 순서가 원문과 다를 수 있으며, 표 칸의 줄바꿈 때문에 끊긴 단어는 원본 행을 기준으로 붙여 표시했습니다. 정확한 원문은 각 항목의 '인정현황 원본 행 보기'에서 확인하세요. 인정일은 인정번호(FS-분류YY-MMDD-번호)의 날짜이며, '신규 인정'은 인정일이 최신 인정현황 기준월에 속하는 항목입니다. 이 화면은 매월 15일 연구원 공표자료 자동 점검 결과를 반영합니다. 글꼴: CJ ONLYONE (SIL Open Font License 1.1).</p></footer>
     </main>
-    <div class="actionbar" id="actionbar" hidden></div>
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -398,7 +402,7 @@ function select(n,scroll){
 function cell(k,v,u){return `<div><div class="k">${e(k)}</div><div class="v">${e(v||'-')}${u?`<small>${e(u)}</small>`:''}</div></div>`}
 function row(k,v,src){return `<dt>${e(k)}${src?`<small>${e(src)}</small>`:''}</dt><dd>${e(v||'-')}</dd>`}
 function show(d){
-  if(!d){shown=null;$('#detail').innerHTML='<p class="empty">왼쪽 목록에서 항목을 선택하세요.</p>';$('#actionbar').hidden=true;window.startPdfViewer?.('');return}
+  if(!d){shown=null;$('#detail').innerHTML='<p class="empty">왼쪽 목록에서 항목을 선택하세요.</p>';window.startPdfViewer?.('');return}
   if(shown===d.n)return;
   shown=d.n;
   try{history.replaceState(null,'','#'+d.code)}catch(_){}
@@ -408,7 +412,8 @@ function show(d){
     :days===null?'':days<0?`<div class="dday"><div class="k">유효기간</div><div class="v bad">경과</div><div class="s">${e(d.expiry)}</div></div>`
     :`<div class="dday"><div class="k">유효기간까지</div><div class="v ${days<=365?'warn':''}">D-${days}</div><div class="s">~${e(d.expiry)}</div></div>`;
   const cwRows=d.form?row('커튼월 외벽 형태',d.form,'PDF 기준')+row('프레임',d.frame,'PDF 기준')+row(d.form.includes('샌드위치')?'패널 심재':'백패널 단열재',d.insulation,'PDF 기준'):'';
-  $('#detail').innerHTML=`<div class="crumb">인정현황 › ${e(d.category)} › <b>${e(d.code)}</b></div>
+  $('#detail').innerHTML=`<div class="dbar" id="dbar"></div>
+<div class="crumb">인정현황 › ${e(d.category)} › <b>${e(d.code)}</b></div>
 <div class="dhead"><div class="l">
 <div class="chips">${isNew(d)?`<span class="newb lg">신규 인정 · ${e(REFLABEL)}</span>`:''}<span class="dot ${s.key}">${e(s.label)}</span>${needsCheck(d)?'<span class="dot check">원문 대조 필요</span>':''}<span class="tag">${e(d.category)} 선형조인트</span>${d.source_type?`<span class="tag">${e(d.source_type)}</span>`:''}<span class="tag">인정번호 ${e(d.code)}</span></div>
 <h2>${e(d.structure)}</h2>
@@ -427,8 +432,7 @@ ${d.firsttext?`<details><summary>첫 2쪽 추출 문자 보기</summary><div cla
   window.startPdfViewer?.(doc);
 }
 function renderBar(d,s,doc){
-  const bar=$('#actionbar');bar.hidden=false;
-  bar.innerHTML=`<div class="tile">${ico(d.category,24)}</div><div class="info"><div class="t">${e(d.structure)}</div><div class="m">${isNew(d)?'신규 인정 · ':''}${e(d.code)} · ${e(d.company)} · ${e(s.label)}</div></div>
+  $('#dbar').innerHTML=`<div class="tile">${ico(d.category,22)}</div><div class="info"><div class="t">${e(d.structure)}</div><div class="m">${isNew(d)?'신규 인정 · ':''}${e(d.code)} · ${e(d.company)} · ${e(s.label)}</div></div>
 <div class="acts"><button type="button" class="btn" id="copyone">요약 복사</button>${d.notice?`<a class="btn" href="${e(d.notice)}" target="_blank" rel="noopener">연구원 공고</a>`:''}${doc?`<button type="button" class="btn dark" id="savepdf" ${DL||WEB?'':'hidden'}>PDF 저장</button>`:''}</div>`;
   $('#copyone').onclick=()=>copy([`[${d.code}] ${d.structure}`,`신청자: ${d.company}`,`상품명: ${d.product}`,`분류: ${d.category} 선형조인트 / 상태: ${s.label}${isNew(d)?' (신규 인정)':''} / 인정일: ${fmtD(recDate(d))} / 유효기간: ${d.expiry}`,`지지구조: ${d.support}`,`내화채움재: ${d.material}`,d.form?`커튼월: ${d.form} / ${d.frame} / ${d.insulation}`:'',d.issue?`확인 필요: ${d.issue}`:'',d.notice?`출처 공고: ${d.notice}`:''].filter(Boolean).join('\n'),'요약을 복사했습니다');
   const sp=$('#savepdf');if(sp)sp.onclick=()=>savePdf(d,sp);
@@ -456,6 +460,12 @@ $('#reset').onclick=()=>{$('#query').value='';['#formfilter','#framefilter','#in
 function fromHash(){const h=decodeURIComponent(location.hash.slice(1));const d=DATA.find(x=>x.code===h);if(d){if(cat!=='전체'&&cat!==d.category)cat='전체';sel=d.n;shown=null;render()}}
 window.addEventListener('hashchange',fromHash);
 (function(){const h=decodeURIComponent(location.hash.slice(1));const d=DATA.find(x=>x.code===h);if(d)sel=d.n})();
+(function(){
+  const a=document.querySelector('.alert'),m=/(\d{4})-(\d{2})-(\d{2}) 인정현황 기준 · (\d+)건/.exec(a?.textContent||'');
+  const pdfs=DATA.filter(d=>d.haspdf).length;
+  $('#sidefoot').innerHTML=m?`<div class="d">${m[1]}.${m[2]}.${m[3]} 인정현황</div><div class="n">선형조인트 ${m[4]}건 · 세부 PDF ${pdfs}건</div><div class="h">적용 전 원문 공고와 세부 인정내용을 확인하세요.</div>`
+    :`<div class="h">${e(a?.textContent||'')}</div>`;
+})();
 render();document.querySelector('.item.active')?.scrollIntoView({block:'center'});window.scrollTo(0,0);
 const safeName=s=>String(s||'').replace(/[\\/:*?"<>|\r\n\t]+/g,' ').replace(/\s+/g,' ').trim().slice(0,110);
 function webSave(href,name){const a=document.createElement('a');a.href=href;a.download=name;document.body.append(a);a.click();a.remove()}
