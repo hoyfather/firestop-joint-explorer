@@ -12,7 +12,7 @@
 :root{
   color-scheme:light;
   --bg:#f4f5f7;--surface:#ffffff;--sunk:#f1f2f4;--ink:#16181d;--ink2:#3a3f47;--muted:#737a85;--faint:#a3a9b2;--line:#e4e7eb;--line2:#eef0f3;
-  --accent:#0b62d6;--accent-ink:#ffffff;--accent-soft:#eaf2fe;
+  --accent:#0b62d6;--accent-ink:#ffffff;--accent-soft:#eaf2fe;--sel-bg:#f2f7ff;--sel-line:#d5e3fa;
   --black:#16181d;
   --ok:#0b62d6;--ok-bg:#eaf2fe;--warn:#b86e00;--warn-bg:#fff3df;--bad:#e5483e;--bad-bg:#fdecea;--check:#c26a00;
   --font:'CJ ONLYONE','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
@@ -192,11 +192,11 @@ summary{cursor:pointer;color:var(--accent);font-size:13.5px}
 footer .fine{line-height:1.7}
 
 /* 선택 항목 바: 상세 카드 맨 위, 스크롤하면 상단 바 아래에 고정 */
-.dbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:6;margin:-20px -22px 0;padding:10px 22px;background:var(--surface);border-bottom:1px solid var(--line);border-radius:var(--r) var(--r) 0 0;display:flex;align-items:center;gap:12px}
-.dbar .tile{flex:0 0 auto;width:40px;height:40px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.dbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:6;margin:-20px -22px 0;padding:10px 22px;background:var(--sel-bg);border-bottom:1px solid var(--sel-line);border-radius:var(--r) var(--r) 0 0;display:flex;align-items:center;gap:12px}
+.dbar .tile{flex:0 0 auto;width:40px;height:40px;border-radius:10px;background:var(--surface);box-shadow:0 0 0 1px var(--sel-line);color:var(--accent);display:grid;place-items:center}
 .dbar .info{min-width:0;flex:1}
 .dbar .t{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dbar .m{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbar .m{font-size:12.5px;color:#5d6b80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dbar .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .dbar .btn{padding:8px 13px}
 
