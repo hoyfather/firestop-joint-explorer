@@ -1,0 +1,22 @@
+# Netlify 무료 플랜 크레딧 소진(11/12~12/11 주기)으로 멈춘 배포를
+# 새 결제 주기 시작 후 한 번 다시 일으킨다: main 에 빈 커밋을 올리면 Netlify 가 배포한다.
+# 2026-12-12 18:23 KST(09:23 UTC) 1회. 결제 주기 경계가 UTC·한국·미국 서부 시간 어느 쪽이어도 지난 시각.
+name: Redeploy after Netlify billing reset
+on:
+  schedule:
+    - cron: '23 9 12 12 *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  redeploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Push an empty commit to trigger the Netlify deploy (2026 only)
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(date -u +%Y)" != 2026 ]; then echo 'not 2026, skipped'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --allow-empty -m 'Redeploy after Netlify billing period reset'
+          git push origin HEAD:main
