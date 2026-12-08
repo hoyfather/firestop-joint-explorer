@@ -12,7 +12,7 @@
 :root{
   color-scheme:light;
   --bg:#f4f5f7;--surface:#ffffff;--sunk:#f1f2f4;--ink:#16181d;--ink2:#3a3f47;--muted:#737a85;--faint:#a3a9b2;--line:#e4e7eb;--line2:#eef0f3;
-  --accent:#0b62d6;--accent-ink:#ffffff;--accent-soft:#eaf2fe;--sel-bg:#f2f7ff;--sel-line:#d5e3fa;
+  --accent:#0b62d6;--accent-ink:#ffffff;--accent-soft:#eaf2fe;--sel-bg:#f2f7ff;--sel-line:#d5e3fa;--tool-bg:#eceff3;--tool-line:#dde1e7;
   --black:#16181d;
   --ok:#0b62d6;--ok-bg:#eaf2fe;--warn:#b86e00;--warn-bg:#fff3df;--bad:#e5483e;--bad-bg:#fdecea;--check:#c26a00;
   --font:'CJ ONLYONE','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
@@ -177,12 +177,12 @@ summary{cursor:pointer;color:var(--accent);font-size:13.5px}
 .source{width:100%;border:1px solid var(--line);background:#fff;margin-top:8px;border-radius:6px}
 
 /* PDF 뷰어 (viewer.js 와 함께) */
-.pdf-viewer{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--sunk)}
-.pdf-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;background:var(--surface);border-bottom:1px solid var(--line);--pdf-on-bg:var(--black);--pdf-on-ink:#fff;--pdf-on-line:var(--black)}
+.pdf-viewer{border:1px solid var(--tool-line);border-radius:var(--r);overflow:hidden;background:#f6f7f9}
+.pdf-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;background:var(--tool-bg);border-bottom:1px solid var(--tool-line);--pdf-on-bg:var(--black);--pdf-on-ink:#fff;--pdf-on-line:var(--black)}
 .pdf-controls button{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-sm);padding:6px 11px;font-size:13px;color:var(--ink)}
 .pdf-controls button:hover{border-color:#c4cad2}
 .pdf-controls button:disabled{opacity:.4;cursor:default}
-.pdf-page{min-width:72px;text-align:center;font-size:13px;color:var(--ink2)}
+.pdf-page{min-width:72px;text-align:center;font-size:13px;font-weight:700;color:var(--ink)}
 .pdf-controls .grow{flex:1}
 .pdf-canvas{overflow:auto;height:calc(100vh - 210px);max-height:1100px;min-height:360px;text-align:center;padding:14px}
 .pdf-message{margin:4px;color:var(--muted)}
