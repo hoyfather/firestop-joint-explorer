@@ -70,6 +70,8 @@ def main():
     shutil.copytree(ROOT / 'docs', DIST / 'docs')
     shutil.copytree(ROOT / 'rows', DIST / 'rows')
     shutil.copytree(ROOT / 'fonts', DIST / 'fonts')
+    if (ROOT / 'media').exists():
+        shutil.copytree(ROOT / 'media', DIST / 'media')
     (DIST / 'assets').mkdir()
     for f in ('viewer.js', 'pdfjs-LICENSE.txt'):
         shutil.copy2(ROOT / 'assets' / f, DIST / 'assets' / f)
