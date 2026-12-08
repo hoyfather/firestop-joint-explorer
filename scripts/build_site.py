@@ -63,6 +63,13 @@ def main():
     out = DATA_RE.sub(lambda _: 'const DATA=' + data_json + ';let cat=', html, count=1)
     out = MANIFEST_RE.sub(lambda x: x.group(1) + json.dumps(manifest, ensure_ascii=False).replace('<', '\\u003c') + x.group(3), out, count=1)
 
+    # 사용 방법 영상: 파일이 바뀌면 주소도 바뀌게 해 브라우저에 남은 예전 영상을 쓰지 않게 함
+    video = ROOT / 'media' / 'manual.mp4'
+    if video.exists():
+        import hashlib
+        tag = hashlib.md5(video.read_bytes()).hexdigest()[:10]
+        out = out.replace('src="media/manual.mp4"', f'src="media/manual.mp4?v={tag}"')
+
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir()
