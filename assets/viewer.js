@@ -21,6 +21,7 @@ let fitMode = 'width';    // 'width' | 'page'
 .pdf-canvas .pdf-pg>canvas{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;box-shadow:none}
 .pdf-controls button[aria-pressed="true"]{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.6)}
 .pdf-controls .pdf-group{display:inline-flex;gap:4px}
+.pdf-controls button.pdf-icon{display:inline-flex;align-items:center;justify-content:center;padding:5px 8px;min-width:36px}
 .pdf-hand .pdf-pg,.pdf-hand .textLayer :is(span,br){cursor:grab}
 .pdf-hand.pdf-grabbing,.pdf-hand.pdf-grabbing *{cursor:grabbing!important}
 .pdf-hand .textLayer{pointer-events:none}
@@ -60,6 +61,10 @@ async function saveBlob(blob, name) {
   setTimeout(() => URL.revokeObjectURL(u), 5000);
 }
 
+const svg = d => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
+const ICON_SELECT = svg('<path d="M5.5 3.5 18.5 11l-6 1.7-3.2 5.8z"/><path d="m12.6 12.8 4.4 6.2"/>');
+const ICON_HAND = svg('<path d="M8 13.5V6a1.5 1.5 0 0 1 3 0v5.5"/><path d="M11 11V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 11V6a1.5 1.5 0 0 1 3 0v6"/><path d="M17 9.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1.4a6 6 0 0 1-4.7-2.3l-3.1-4a1.6 1.6 0 0 1 2.5-2L8 15.5"/>');
+
 function makeButton(text, attrs) {
   const b = document.createElement('button');
   b.type = 'button';
@@ -89,8 +94,12 @@ window.startPdfViewer = async function (url) {
   toolGroup.className = 'pdf-group';
   toolGroup.setAttribute('role', 'group');
   toolGroup.setAttribute('aria-label', '도구');
-  const selBtn = makeButton('선택', { 'data-pdf-tool': 'select', title: '선택 도구: 글자 위를 끌면 텍스트, 빈 곳·그림 위를 끌면 영역 이미지 (단축키 V)' });
-  const handBtn = makeButton('손바닥', { 'data-pdf-tool': 'hand', title: '손바닥 도구: 끌어서 문서 이동 (단축키 H, 선택 도구에서는 스페이스바를 누른 채 끌기)' });
+  const selBtn = makeButton('', { 'data-pdf-tool': 'select', 'aria-label': '선택 도구', title: '선택 도구 (V)\n글자 위를 끌면 텍스트 선택, 빈 곳·그림 위를 끌면 영역 이미지' });
+  const handBtn = makeButton('', { 'data-pdf-tool': 'hand', 'aria-label': '손바닥 도구', title: '손바닥 도구 (H)\n끌어서 문서 이동. 선택 도구에서는 스페이스바를 누른 채 끌기' });
+  selBtn.innerHTML = ICON_SELECT;
+  handBtn.innerHTML = ICON_HAND;
+  selBtn.classList.add('pdf-icon');
+  handBtn.classList.add('pdf-icon');
   toolGroup.append(selBtn, handBtn);
   next.after(toolGroup);
   fitW.textContent = '너비 맞춤';
