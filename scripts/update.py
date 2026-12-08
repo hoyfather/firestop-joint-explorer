@@ -11,6 +11,9 @@ from urllib.request import Request, urlopen
 import fitz
 import pdfplumber
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from classify_cw import classify as classify_curtainwall  # 바닥-커튼월 외벽 형태 자동 분류
+
 ROOT = Path(__file__).resolve().parent.parent
 LIST = 'https://www.kict.re.kr/governmentWeb/getGovernmentContentList.es?mid=a10602050000&pid=92'
 NOTICES = 'https://www.kict.re.kr/governmentWeb/getGovernmentContentList.es?mid=a10602050000&pid=83&currentPage='
@@ -139,12 +142,16 @@ def refresh(old, entries, notices, reader=read, baseline=None):
         if changed:
             changes.append(code)
             if olditem and any(clean(prior[i]) != values[i] for i in (5,6,9,10)):
-                rec.update(haspdf=False,firsttext='',form='',frame='',insulation='',evidence='',issue='인정현황 변경: 세부 인정내용을 원문에서 확인해야 합니다.')
+                rec.update(haspdf=False,firsttext='',form='',frame='',insulation='',evidence='',autoclass=False,issue='인정현황 변경: 세부 인정내용을 원문에서 확인해야 합니다.')
         if not rec['cancel']:
                 match=find_pdf(rec,notices,reader)
                 if match and (changed or not rec['haspdf'] or match[3] != rec.get('notice') or not (ROOT/'docs'/f"{rec['n']}.pdf").exists() or hashlib.sha256(match[0]).digest() != hashlib.sha256((ROOT/'docs'/f"{rec['n']}.pdf").read_bytes()).digest()):
                     content,pages,first,notice,_=match
                     rec.update(haspdf=True,pages=pages,firsttext=first,notice=notice,source_type='공고 첨부파일',form='',frame='',insulation='',evidence='',issue='')
+                    rec['autoclass']=False
+                    if rec['category']=='바닥-커튼월':
+                        auto=classify_curtainwall(first)
+                        if auto: rec.update(auto); rec['autoclass']=True
                     files[rec['n']]=content
                 elif not olditem:
                     rec['issue']='세부 PDF를 자동으로 확정하지 못했습니다. 연구원 공고를 확인하세요.'

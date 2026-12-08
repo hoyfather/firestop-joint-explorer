@@ -40,7 +40,17 @@ let fitMode = 'width';    // 'width' | 'page'
 .textLayer ::selection{background:rgba(0,90,255,.28)}
 .textLayer br::selection{background:transparent}
 .textLayer .endOfContent{display:block;position:absolute;inset:100% 0 0;z-index:0;cursor:default;user-select:none}
-.textLayer.selecting .endOfContent{top:0}`;
+.textLayer.selecting .endOfContent{top:0}
+#pdf-print{display:none}
+@media print{
+  @page{size:auto;margin:0}
+  body>*:not(#pdf-print),body::before{display:none!important}
+  html,body{background:#fff!important;padding:0!important;margin:0!important}
+  #pdf-print{display:block}
+  .pdf-print-page{height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;break-after:page;page-break-after:always}
+  .pdf-print-page:last-child{break-after:auto;page-break-after:auto}
+  .pdf-print-page img{max-width:100%;max-height:100%;display:block}
+}`;
   document.head.append(s);
 })();
 
@@ -106,6 +116,9 @@ window.startPdfViewer = async function (url) {
   fitW.title = '문서 너비를 화면에 맞춤';
   const fitP = makeButton('쪽 맞춤', { 'data-pdf-fit-page': '', title: '한 쪽 전체가 보이게 맞춤' });
   fitW.after(fitP);
+  // 인쇄: 일반 웹사이트에서만 (Claude 페이지는 인쇄 창을 열 수 없음)
+  const printBtn = ('claude' in window) ? null : makeButton('인쇄', { title: '세부 인정내용 원문 전체 인쇄' });
+  if (printBtn) (full || zin).before(printBtn);
 
   const fail = () => { if (gen === generation) { message.hidden = false; message.textContent = '문서를 표시하지 못했습니다. "PDF 저장" 또는 "연구원 출처 공고"에서 원문을 확인하세요.'; } };
   try {
@@ -262,6 +275,50 @@ window.startPdfViewer = async function (url) {
       goTo(p);
     }
 
+    async function printAll() {
+      if (!printBtn || printBtn.disabled) return;
+      printBtn.disabled = true;
+      const old = document.getElementById('pdf-print');
+      if (old) dropPrint(old);
+      const holder = document.createElement('div');
+      holder.id = 'pdf-print';
+      try {
+        for (let i = 1; i <= pdf.numPages; i++) {
+          printBtn.textContent = `준비 ${i}/${pdf.numPages}`;
+          const page = await pdf.getPage(i);
+          if (gen !== generation) { dropPrint(holder); return; }
+          const base = page.getViewport({ scale: 1 });
+          const vp = page.getViewport({ scale: Math.min(2.5, 1700 / base.width) });
+          const cv = document.createElement('canvas');
+          cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height);
+          const ctx = cv.getContext('2d');
+          ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+          await page.render({ canvasContext: ctx, viewport: vp }).promise;
+          const blob = await new Promise((res, rej) => cv.toBlob(b => (b ? res(b) : rej(new Error('blob'))), 'image/jpeg', 0.92));
+          cv.width = 0; cv.height = 0;
+          const sheet = document.createElement('div');
+          sheet.className = 'pdf-print-page';
+          const img = new Image();
+          img.alt = i + '쪽';
+          img.src = URL.createObjectURL(blob);
+          sheet.append(img);
+          holder.append(sheet);
+        }
+        document.body.append(holder);
+        await Promise.all([...holder.querySelectorAll('img')].map(im => im.decode().catch(() => {})));
+        const done = () => { window.removeEventListener('afterprint', done); dropPrint(holder); };
+        window.addEventListener('afterprint', done);
+        window.print();
+      } catch (_) {
+        dropPrint(holder);
+        say('인쇄를 준비하지 못했습니다. "PDF 저장" 후 인쇄하세요.');
+      } finally {
+        printBtn.disabled = false;
+        printBtn.textContent = '인쇄';
+      }
+    }
+    function dropPrint(h) { h.querySelectorAll('img').forEach(im => URL.revokeObjectURL(im.src)); h.remove(); }
+    if (printBtn) printBtn.onclick = printAll;
     prev.onclick = () => goTo(current - 1);
     next.onclick = () => goTo(current + 1);
     zin.onclick = () => { zoom = Math.min(4, +(zoom + 0.25).toFixed(2)); relayout(); };
