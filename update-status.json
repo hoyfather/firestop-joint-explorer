@@ -1,10 +1,14 @@
 {
-  "last_checked_utc": "2026-11-15T02:13:10+00:00",
-  "source_title": "257 건축자재등[내화채움구조] 전체 인정현황 [2026. 10. 31. 기준] 건설시험인증본부 2026-11-05 파일 다운로드 128",
-  "source_url": "https://www.kict.re.kr/attachFileDownload.es?filegubun=government&systemfilename=11e31e8d-aaf4-4478-9389-dcdf92eaac2c00.pdf&userfilename=%EA%B1%B4%EC%B6%95%EC%9E%90%EC%9E%AC%EB%93%B1%5B%EB%82%B4%ED%99%94%EC%B1%84%EC%9B%80%EA%B5%AC%EC%A1%B0%5D+%EC%A0%84%EC%B2%B4+%EC%9D%B8%EC%A0%95%ED%98%84%ED%99%A9+%5B2026.+10.+31.+%EA%B8%B0%EC%A4%80%5D.pdf",
-  "source_sha256": "3ee1744d1fd9964e0e1cfab011516eb6a1f42d783b2d6c0deed36b4a441974b3",
-  "catalog_reference_date": "2026-10-31",
+  "last_checked_utc": "2026-12-15T02:53:56+00:00",
+  "source_title": "261 건축자재등[내화채움구조] 전체 인정현황 [2026. 11. 30. 기준] 건설시험인증본부 2026-12-05 파일 다운로드 200",
+  "source_url": "https://www.kict.re.kr/attachFileDownload.es?filegubun=government&systemfilename=8270208c-6d2f-4627-85cb-27391c83db8100.pdf&userfilename=%EA%B1%B4%EC%B6%95%EC%9E%90%EC%9E%AC%EB%93%B1%5B%EB%82%B4%ED%99%94%EC%B1%84%EC%9B%80%EA%B5%AC%EC%A1%B0%5D+%EC%A0%84%EC%B2%B4+%EC%9D%B8%EC%A0%95%ED%98%84%ED%99%A9+%5B2026.+11.+30.+%EA%B8%B0%EC%A4%80%5D.pdf",
+  "source_sha256": "11581b861a6b9a00b3b673b24151be38230760c8b86a74e99ffb56f0df0628b9",
+  "catalog_reference_date": "2026-11-30",
   "catalog_automatically_updated": true,
-  "changes": [],
+  "changes": [
+    "FS-FC26-1104-7",
+    "FS-FC26-1104-8",
+    "FS-FC26-1104-9"
+  ],
   "unmatched_pdf_count": 0
 }
